@@ -1,5 +1,6 @@
 from binds.monads.either import Either, Left, Right
 from binds.monads.maybe import Just, Maybe, Nothing
 from binds.monads.state import State
+from binds.monads.writer import Writer
 
-__all__ = ["Either", "Just", "Left", "Maybe", "Nothing", "Right", "State"]
+__all__ = ["Either", "Just", "Left", "Maybe", "Nothing", "Right", "State", "Writer"]
