@@ -4,7 +4,6 @@ from dataclasses import dataclass
 
 from binds.abstractions.monad import Monad
 
-# See maybe.py for why `type: ignore[override]` is needed.
 
 
 class Either[L, R](Monad[R]):

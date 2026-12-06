@@ -37,6 +37,7 @@ pip install -e ".[dev]"
 | `Maybe[T]`     | `Just(value)`, `Nothing()` | a value that may be missing |
 | `Either[L, R]` | `Left(error)`, `Right(value)` | a result or the reason it failed |
 | `State[S, A]`  | `State(fn)`, `State.get()`, `State.put(s)`, `State.modify(fn)` | passing state through steps without mutation |
+| `Writer[W, A]` | `Writer(value, log)`, `Writer.tell(...)` | a result together with a log |
 
 ```python
 from binds import Either, Left, Right

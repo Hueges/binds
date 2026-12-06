@@ -2,7 +2,7 @@ from collections.abc import Callable
 
 from binds.abstractions.monad import Monad
 
-# See maybe.py for why `type: ignore[override]` is needed.
+
 
 
 class State[S, A](Monad[A]):
