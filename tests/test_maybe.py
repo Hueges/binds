@@ -60,3 +60,34 @@ def test_just_none_is_not_nothing():
 def test_or_else():
     assert Just(5).or_else(0) == 5
     assert Nothing().or_else(0) == 0
+
+
+is_big = lambda x: x > 3
+
+
+@pytest.mark.parametrize(
+    "m, expected",
+    [
+        (Just(4), Just(4)),        # predicate holds: the value stays
+        (Just(2), Nothing()),      # predicate fails: Nothing
+        (Nothing(), Nothing()),    # nothing to check
+    ],
+)
+def test_filter(m, expected):
+    assert m.filter(is_big) == expected
+
+
+def test_filter_does_not_call_predicate_on_nothing():
+    calls = []
+    Nothing().filter(lambda x: calls.append(x) or True)
+    assert calls == []
+
+
+def test_filter_keeps_falsy_values():
+    # Only the predicate decides, not whether the value itself is truthy.
+    assert Just(0).filter(lambda x: x == 0) == Just(0)
+
+
+@values
+def test_filter_with_always_true_changes_nothing(m):
+    assert m.filter(lambda x: True) == m

@@ -33,6 +33,10 @@ class Maybe[T](Monad[T]):
     ) -> 'Maybe[V]':
         return self.bind(lambda fn: value.map(fn))
 
+    @abstractmethod
+    def filter(self, predicate: Callable[[T], bool]) -> 'Maybe[T]':
+        """Keep the value only if `predicate` holds, otherwise return `Nothing()`."""
+
 
 @dataclass(frozen=True)
 class Just[T](Maybe[T]):
@@ -44,6 +48,9 @@ class Just[T](Maybe[T]):
     def or_else(self, default: T) -> T:
         return self.value
 
+    def filter(self, predicate: Callable[[T], bool]) -> 'Maybe[T]':
+        return self if predicate(self.value) else Nothing()
+
 
 @dataclass(frozen=True)
 class Nothing[T](Maybe[T]):
@@ -53,3 +60,6 @@ class Nothing[T](Maybe[T]):
 
     def or_else(self, default: T) -> T:
         return default
+
+    def filter(self, predicate: Callable[[T], bool]) -> 'Maybe[T]':
+        return self
