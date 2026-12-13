@@ -2,7 +2,7 @@
 
 Functional programming abstractions for Python — typed, dependency-free, and law-tested.
 
-> **Status:** early development (0.3.0). The API may change.
+> **Status:** early development (0.4.0). The API may change.
 
 ## Requirements
 
