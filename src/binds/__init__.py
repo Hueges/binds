@@ -1,7 +1,7 @@
 """Functional programming abstractions for Python."""
 
 from binds.abstractions import Applicative, Functor, Monad
-from binds.monads import Either, Just, Left, Maybe, Nothing, Right, State, Writer
+from binds.monads import Either, Just, Left, Maybe, Nothing, Reader, Right, State, Writer
 
 __all__ = [
     "Applicative",
@@ -12,6 +12,7 @@ __all__ = [
     "Maybe",
     "Monad",
     "Nothing",
+    "Reader",
     "Right",
     "State",
     "Writer",
